@@ -10,6 +10,12 @@ try {
     console.log(`Inventory API listening on port ${port}`);
   });
 } catch (error) {
-  console.error("Unable to start the Inventory API:", error);
+  if (error?.name === "MongooseServerSelectionError") {
+    console.error(
+      "Unable to connect to MongoDB. Verify MONGODB_URI and that this machine or deployment IP is allowed by MongoDB Atlas."
+    );
+  } else {
+    console.error("Unable to start the Inventory API:", error);
+  }
   process.exitCode = 1;
 }

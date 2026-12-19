@@ -467,7 +467,10 @@ function ResourceForm({ resource, record, warehouses, suppliers, managers, savin
 }
 
 function ImagePicker({ currentUrl, file, onFile }) {
-  const url = file ? URL.createObjectURL(file) : currentUrl;
+  const url = useMemo(() => file ? URL.createObjectURL(file) : currentUrl, [file, currentUrl]);
+  useEffect(() => () => {
+    if (file && url) URL.revokeObjectURL(url);
+  }, [file, url]);
   return (
     <div>
       <span className="mb-1.5 block text-sm font-medium text-slate-700">Product image</span>
